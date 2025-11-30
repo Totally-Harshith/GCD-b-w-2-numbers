@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+
+  "options": {
+    "shell": {
+      "executable": "/bin/bash",
+      "args": ["-c"]
+    }
+  },
+
+  "tasks": [
+    {
+      "label": "iverilog: build",
+      "type": "shell",
+      "command": "iverilog",
+      "args": [
+        "-g2012",
+        "-o",
+        "sim.out",
+        "*.v"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "iverilog: run",
+      "type": "shell",
+      "command": "vvp",
+      "args": [
+        "sim.out"
+      ],
+      "dependsOn": "iverilog: build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "gtkwave",
+      "type": "shell",
+      "command": "gtkwave",
+      "args": [
+        "wave.vcd"
+      ],
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}
